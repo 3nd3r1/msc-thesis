@@ -11,8 +11,8 @@ Loading a full dataset pool, embeddings or a kNN crashed it on 2026-11-23.
 
 The default run machine, reached over Tailscale SSH, which sometimes needs a browser login.
 Runs go in `~/msc-thesis-run`.
-Cores and memory not written down yet, run `nproc` and `free -g` there.
-From 07's per draw times it runs at about the speed of 16 to 20 Turin vCPUs.
+Intel i5-11600K, 6 cores and 12 threads, 15 GB RAM, about 1 TB free disk.
+Less RAM than the 16V Verda Turin, which has 64 GB.
 
 ## Verda
 
