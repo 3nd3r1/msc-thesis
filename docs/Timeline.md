@@ -10,6 +10,11 @@ The steps themselves are in [Process](Process.md).
 | Feb         | Seminar presentation, date open                       |
 | Spring 2027 | Submission, exact date TODO, check with the programme |
 
+## Supervision
+
+A short status email to Lu about every 10 days, no meetings unless he asks for one.
+Each sent email gets a line in the log.
+
 ## Phases
 
 ### Oct 9 to Oct 23, plan and exploratory testing
