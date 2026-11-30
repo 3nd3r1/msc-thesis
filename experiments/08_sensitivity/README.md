@@ -1,6 +1,6 @@
 # 08 sensitivity
 
-Does the 07 result hold when the k of QBCB and the recall target change?
+Does 07 still hold when the k of QBCB and the recall target change?
 
 ## Hypothesis
 
@@ -33,23 +33,22 @@ Seen before the lock:
 
 ## Method
 
-As in [07](../07_cal_links/README.md), with the same arms, data, cluster bootstrap and draws.
-A CAL order does not depend on k or the target, so each draw fits the four orders once and runs QBCB at every setting on them.
+Same arms, data and bootstrap as [07](../07_cal_links/README.md).
+Each draw fits the four CAL orders once and runs QBCB at every setting on them.
 r is the smallest value where P(Bin(k, target) ≥ r) ≤ δ.
-
-BARGAIN plus checking runs at each target at the budget with the lowest cost over the grid of `playground/bargain_screen/wide.py`, picked in hindsight on the full data, which favours BARGAIN.
-At target 0.9 this is the same pick as in 07.
+BARGAIN plus checking uses the cheapest budget per target from the `playground/bargain_screen/wide.py` grid, picked in hindsight on the full data.
 
 ## Run
 
-`python run.py` writes the BARGAIN budgets to `results/budgets.jsonl`, every finished draw to `results/draws.jsonl` and the tables, the gaps with their intervals and the verdict to `results/costs.txt`.
-A stopped run resumes from the two jsonl files.
+`python run.py` writes `results/budgets.jsonl`, `results/draws.jsonl` and `results/costs.txt`, and resumes from the jsonl files.
 
 ## Result
 
-Fail. At k 40 with target 0.8 the interval of `cal+links` against `cal+knn` and `cal+rewired` on CAD reaches above 0, the other three settings pass.
+Fail on 2 of the 24 intervals in the rule.
+Links were cheaper than every other CAL arm on the full data at every setting on CAD and MELD.
+At k 40 with target 0.8 on CAD the interval against `cal+knn` reaches +0.29 and against `cal+rewired` +0.04, every other interval is below 0.
 
-Cal+links minus each arm, mean over predicates, in points of the rows, full data then the 95% cluster bootstrap interval, from `results/costs.txt`:
+`cal+links` minus each arm, mean over predicates, in points of the rows, full data then the 95% cluster bootstrap interval, from `results/costs.txt`:
 
 | k   | target | dataset | cal                  | cal+knn              | cal+rewired          | bargain                |
 | --- | ------ | ------- | -------------------- | -------------------- | -------------------- | ---------------------- |
