@@ -31,6 +31,8 @@ Setup that works:
 - Python 3.14 from uv with the versions of the local nix shell, plus `torch_geometric` if Cora is loaded.
 - Copy the repo with `git archive HEAD` and only the data the script reads, check checksums both ways.
 - Delete the VM with its volume when the results are back, a running VM bills even when idle.
+- `vm delete` needs `--agent --yes`, otherwise it waits on a prompt, and `--with-volumes` can still leave the disk, so check `verda volume list` and delete it there.
+- `pkill -f name` over SSH kills its own shell when the command line contains the name, use `pgrep` then `kill`.
 
 CPU types used or considered, catalog prices in dollars per hour on 2026-11-30:
 
