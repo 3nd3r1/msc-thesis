@@ -88,27 +88,35 @@ def plot():
     seven = {r["name"]: r["costs"] for r in map(json.loads, SEVEN.read_text().splitlines()) if r["draw"] == 0}
     plt.rcParams.update({"font.size": 8, "axes.edgecolor": "#52514e", "axes.labelcolor": "#0b0b0b",
                          "xtick.color": "#52514e", "ytick.color": "#52514e"})
-    fig, axes = plt.subplots(2, 2, figsize=(6, 4.6), sharex=True, sharey=True)
-    for ax, name in zip(axes.ravel(), NAMES):
+    fig, axes = plt.subplots(2, 4, figsize=(7, 3.9), sharey="row")
+    for col, name in enumerate(NAMES):
         preds = res[name]
-        ax.axhline(T, color="#b5b4ae", lw=0.8, ls=":")
-        for arm in ARMS:
-            curve = np.mean([preds[k][arm]["curve"] for k in preds], axis=0)
-            cost = np.mean([preds[k][arm]["cost"] for k in preds])
-            recall = np.mean([preds[k][arm]["recall"] for k in preds])
-            ax.plot(GRID * 100, curve, color=COLORS[arm], lw=1.5, label=arm, zorder=3 if arm == "cal+links" else 2)
-            ax.plot(cost * 100, recall, "o", ms=5, color=COLORS[arm], mec="white", mew=1, zorder=4)
         b = np.mean([seven[name][k]["bargain"] for k in preds])
-        ax.axvline(b, color="#52514e", lw=1, ls="--", label="bargain")
-        ax.set_title(TITLES[name], fontsize=9, loc="left")
-        ax.set_xlim(0, 100)
-        ax.set_ylim(0, 1.02)
-        ax.grid(color="#e4e3df", lw=0.5)
-        ax.spines[["top", "right"]].set_visible(False)
-    for ax in axes[1]:
-        ax.set_xlabel("oracle calls, % of rows")
-    for ax in axes[:, 0]:
-        ax.set_ylabel("recall")
+        stops = {}
+        for arm in ARMS[1:] + ARMS[:1]:
+            curve = np.mean([preds[k][arm]["curve"] for k in preds], axis=0)
+            stops[arm] = (100 * np.mean([preds[k][arm]["cost"] for k in preds]), np.mean([preds[k][arm]["recall"] for k in preds]))
+            for ax in axes[:, col]:
+                ax.plot(GRID * 100, curve, color=COLORS[arm], lw=1.5, label=arm)
+                ax.plot(*stops[arm], "o", ms=5, color=COLORS[arm], mec="white", mew=1, zorder=4)
+        xs = [x for x, _ in stops.values()]
+        lo, hi = min(xs) - 6, max(xs) + 6
+        top, zoom = axes[:, col]
+        top.add_patch(plt.Rectangle((lo, 0.85), hi - lo, 0.17, fc="#e4e3df", ec="none", zorder=0))
+        top.set_xlim(0, 100)
+        top.set_ylim(0, 1.02)
+        top.set_title(TITLES[name], fontsize=9, loc="left")
+        zoom.set_xlim(lo, hi)
+        zoom.set_ylim(0.85, 1.0)
+        zoom.set_xlabel("oracle calls, % of rows")
+        for ax in (top, zoom):
+            ax.axhline(T, color="#b5b4ae", lw=0.8, ls=":")
+            if ax is top or lo < b < hi:
+                ax.axvline(b, color="#52514e", lw=1, ls="--", label="bargain")
+            ax.grid(color="#e4e3df", lw=0.5)
+            ax.spines[["top", "right"]].set_visible(False)
+    axes[0, 0].set_ylabel("recall")
+    axes[1, 0].set_ylabel("recall, zoomed")
     handles, labels = axes[0, 0].get_legend_handles_labels()
     fig.legend(handles, labels, loc="upper center", ncol=5, frameon=False, bbox_to_anchor=(0.5, 1.0))
     fig.tight_layout(rect=(0, 0, 1, 0.95))
