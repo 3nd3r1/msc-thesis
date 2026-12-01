@@ -14,5 +14,6 @@ refs.bib         bibliography, exported from Zotero
 data/            raw data (gitignored)
 labels/          oracle labels per dataset, shared between experiments
 experiments/     NN_short_name/run.py + results/
+figures/         one script per thesis figure, its data and the PDF
 playground/      exploration before it becomes an experiment
 ```

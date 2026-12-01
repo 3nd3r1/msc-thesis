@@ -76,14 +76,14 @@ def cal(p, y, X, neighbours=None, batch=0.01):
     return np.array(out)
 
 
-def qbcb(o, y, k, r, target, rng):
+def qbcb_asked(o, y, k, r, rng):
     """Sample uniformly until k positives, hide them, screen in order o until r of them are screened.
-    Returns the share of rows asked and whether the confirmed positives reach the target."""
+    Returns the rows asked."""
     n = len(y)
     perm = rng.permutation(n)
     c = np.cumsum(y[perm])
     if c[-1] < k:
-        return 1.0, True
+        return np.ones(n, bool)
     sample = perm[: np.searchsorted(c, k) + 1]
     targets = sample[y[sample]]
     rank = np.empty(n, int)
@@ -92,6 +92,12 @@ def qbcb(o, y, k, r, target, rng):
     asked = np.zeros(n, bool)
     asked[o[:stop]] = True
     asked[sample] = True
+    return asked
+
+
+def qbcb(o, y, k, r, target, rng):
+    """The share of rows QBCB asks and whether the confirmed positives reach the target."""
+    asked = qbcb_asked(o, y, k, r, rng)
     return asked.mean(), (y & asked).sum() >= target * y.sum()
 
 

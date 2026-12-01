@@ -13,6 +13,7 @@ itself is written in LaTeX on Overleaf; this repo holds code, results and the no
   - It is small, one question and one table, done in about a day of work plus the runs.
   - Once answered it is closed and never extended. A follow up question is a new number.
 - `playground/` - quick tests and screening, to see whether something is worth an experiment, rules in `playground/README.md`
+- `figures/` - one script per thesis figure, it computes its data once into `figures/data/` and redraws the PDF from it.
 - `labels/` - oracle or human labels per dataset, shared between experiments
 - `data/` - raw data downloads, gitignored.
 - `README.md` - repo front page.
