@@ -1,0 +1,13 @@
+cal+links minus each arm, mean over predicates, in points of the rows, QBCB with k 40 and target 0.9
+07 full and 07 draws from experiments/07_cal_links/results/draws.jsonl
+without and with copies: 100 draws each of 1 - 1/e of the clusters, without or with replacement
+
+ dataset          arm  07 full  07 draws  shrink  without     with  copies
+     cad          cal    -2.29     -2.15   +0.13    -2.42    -2.16   +0.26
+     cad      cal+knn    -2.22     -1.62   +0.60    -2.03    -1.64   +0.39
+     cad  cal+rewired    -2.10     -1.80   +0.30    -2.36    -1.94   +0.43
+    meld          cal    -3.40     -2.67   +0.72    -2.91    -2.38   +0.53
+    meld      cal+knn    -3.15     -2.32   +0.83    -2.74    -2.13   +0.61
+    meld  cal+rewired    -3.68     -2.16   +1.52    -2.96    -2.02   +0.94
+
+copies explain at least half of the 07 shrink for every arm on meld: True
