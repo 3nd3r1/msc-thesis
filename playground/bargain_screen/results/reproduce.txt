@@ -1,0 +1,12 @@
+BARGAIN_R on the SUPG datasets, recall target 0.9, delta 0.1, budget 400, mean of 50 runs
+paper: n, positive rate and precision of BARGAIN_R-U and BARGAIN_R-A from Tables 4 and 5(c) of arXiv 2509.02896
+U is uniform sampling, A is adaptive with beta 0.02 and r 150 as in the paper, met is the share of runs at the target
+
+  dataset        n  paper n   rate  paper  v   prec  paper   met
+     onto    11165    11165  0.025  0.020  U   2.5%   2.5%  100%
+     onto    11165    11165  0.025  0.020  A  20.0%  28.0%  100%
+   tacred    22631    22631  0.024  0.020  U   2.4%   2.4%  100%
+   tacred    22631    22631  0.024  0.020  A  18.4%  22.0%   96%
+ imagenet    50000    50000  0.001  0.001  U   0.1%   0.1%  100%
+ imagenet    50000    50000  0.001  0.001  A  96.1%  97.8%  100%
+  jackson missing /home/ender/msc-thesis-run/data/supg/jackson/source.csv
