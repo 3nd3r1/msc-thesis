@@ -1,3 +1,16 @@
+@misc{actis,
+  title = {{{ACTIS}}: {{Adaptive Cascade Tuning}} for {{Semantic Filters}} with {{Statistical Guarantees}}},
+  author = {Marchant, Neil and {Borovica-Gajic}, Renata and Rubinstein, Benjamin and Ohrimenko, Olga},
+  year = 2026,
+  month = nov,
+  number = {arXiv:2611.35595},
+  eprint = {2611.35595},
+  publisher = {arXiv},
+  doi = {10.48550/arXiv.2611.35595},
+  abstract = {Emerging semantic database systems use Large Language Models (LLMs) to evaluate natural language predicates during query processing. However, invoking an expensive frontier model for every tuple is prohibitively costly and induces high latency. Model cascades mitigate these limitations by using a cheap proxy to score all tuples, escalating only uncertain predictions to an expensive LLM oracle. To be deployed reliably, cascades are tuned on a sample of oracle-labeled tuples to satisfy precision and recall targets with high probability. Our comprehensive audit reveals that several existing tuning methods frequently violate these guarantees: state-of-the-art techniques are certified unsound on up to 90.5\% of benchmarks and can miss accuracy targets by more than 70 percentage points. To improve efficiency and ensure soundness guarantees for semantic databases, we design ACTIS, an adaptive cascade tuning framework. ACTIS acquires oracle labels incrementally using anytime-valid tests with finite-sample safeguards, avoiding the over- or under-sampling pitfalls of a fixed pilot sample. A decoupled fixed-sequence search explores fine-grained threshold grids without conservative multiple-testing corrections, while a variance-minimizing importance sampling distribution reduces labels spent on uninformative negatives for selective queries. A value-of-information stopping rule halts tuning when additional oracle labeling costs exceed expected savings across the remaining workload. Across 42 benchmarks with cloud and local proxies, ACTIS matches or outperforms the only sound baseline on 39 of 42 settings, reducing oracle calls by up to 5.1\$\textbackslash times\$.},
+  archiveprefix = {arXiv}
+}
+
 @misc{bargain,
   title = {Cut {{Costs}}, {{Not Accuracy}}: {{LLM-Powered Data Processing}} with {{Guarantees}}},
   shorttitle = {Cut {{Costs}}, {{Not Accuracy}}},
@@ -158,6 +171,20 @@
   keywords = {Computer Science - Artificial Intelligence,Computer Science - Computation and Language,Computer Science - Databases},
   note = {csv},
   file = {/home/ender/Zotero/storage/B4L2I8BR/Hou et al. - 2026 - Beyond Linear LLM Invocation An Efficient and Effective Semantic Filter Paradigm.pdf;/home/ender/Zotero/storage/S3LE78YC/2603.html}
+}
+
+@misc{falcon,
+  title = {Falcon: {{Fast}}, {{Lightweight}}, and {{Robust Cascade}} for {{Oracle-Efficient Semantic Filtering}}},
+  author = {Liu, Zepeng and Lan, Hai and Shi, Yiming and Wang, Sheng and Bao, Zhifeng},
+  year = 2026,
+  month = nov,
+  number = {arXiv:2611.36385},
+  eprint = {2611.36385},
+  publisher = {arXiv},
+  doi = {10.48550/arXiv.2611.36385},
+  abstract = {Natural-language predicates allow users to filter documents using complex semantic criteria rather than rigid rules in structured queries, making them increasingly vital for modern data analytics. However, evaluating these predicates with a large language model on every document is prohibitively expensive. A proxy cascade reduces this cost by resolving confident documents with a cheap proxy and routing only uncertain ones to the LLM oracle. Yet, existing proxies score documents by predicate-agnostic content, waste labels under extreme selectivity, and select conservative thresholds that result in unnecessary oracle calls. We present Falcon, a semantic filter that minimizes oracle calls while certifying a target quality with high probability. Falcon transforms generic embeddings into predicate-aware semantic vectors using LLM-derived priors and a small oracle-labeled sample. This sample is drawn via an information-guided sampling that remains effective even when positives are rare. Falcon then scores each document with a lightweight multi-view proxy and selects the most aggressive cascade thresholds, whose quality is certified through an additive F1 budget. Experiments on six datasets show that Falcon reduces end-to-end latency and token cost by up to 7.3 times over existing methods while meeting the target F1.},
+  archiveprefix = {arXiv},
+  file = {/home/ender/Zotero/storage/MMMNLXS8/Liu et al. - 2026 - Falcon Fast, Lightweight, and Robust Cascade for Oracle-Efficient Semantic Filtering.pdf}
 }
 
 @misc{heCascadeFilterCostEfficientSemantic2026,
@@ -544,6 +571,19 @@ They dont touch cardinality estimation but assume it has moderate errors.},
   file = {/home/ender/Zotero/storage/IJMCXWLR/Russo et al. - 2026 - Abacus A Cost-Based Optimizer for Semantic Operator Systems.pdf;/home/ender/Zotero/storage/AJWXEIRI/2505.html}
 }
 
+@misc{semreuse,
+  title = {{{SemReuse}}: {{Certified Reuse}} of {{Cached Natural-Language Views}} for {{Semantic Operators}}},
+  author = {{Tran-Truong}, Phat T. and Kieu, Tung and Le, Xuan-Bach and Ha, Son X. and Kieu, Duc and Yang, Bin and Jensen, Christian S.},
+  year = 2026,
+  month = oct,
+  number = {arXiv:2610.16035},
+  eprint = {2610.16035},
+  publisher = {arXiv},
+  doi = {10.48550/arXiv.2610.16035},
+  abstract = {Semantic operators allow users to filter unstructured data using conditions expressed in natural language, but existing systems typically invoke an LLM for every input tuple. Analytical workloads often contain repeated or related filters whose results could be reused. Such reuse is risky because it requires inferring whether filter conditions are equivalent, whether one implies another, or whether they are mutually exclusive. An incorrect judgment can omit qualifying tuples or include nonqualifying ones. We introduce SemReuse, a system for safely reusing previous semantic-filter results. SemReuse stores each result as a materialized view and compares new filters with existing views to identify tuples that can provisionally be accepted or skipped without another LLM call. Because these decisions rely on a fallible language reasoner, SemReuse audits every rewritten result. Its pooled stratified audit uses exact finite-population bounds to provide jointly valid per-query recall and precision guarantees. If the requested guarantees cannot be established, SemReuse evaluates additional tuples and progressively approaches full evaluation. Thus, incorrect relation judgments affect efficiency rather than the validity of the reported guarantees. Experiments on large labeled corpora and real LLM executions show reductions of up to 15.4x. They also identify cross-filter inconsistency as the main source of repair cost.},
+  archiveprefix = {arXiv}
+}
+
 @misc{semviews,
   title = {Semantic {{Views}}: {{Certified Reuse}} of {{LLM Labels Across Semantic Queries}}},
   shorttitle = {Semantic {{Views}}},
@@ -669,6 +709,19 @@ They dont touch cardinality estimation but assume it has moderate errors.},
   file = {/home/ender/Zotero/storage/Y3KLDCDG/Urban et al. - 2026 - Selectivity Estimation for Semantic Filters on Image Data.pdf;/home/ender/Zotero/storage/5QFS6UDJ/2606.html}
 }
 
+@misc{varesAutodiscoverReinforcementLearning2026,
+  title = {Autodiscover: {{A}} Reinforcement Learning Recommendation System for the Cold-Start Imbalance Challenge in Active Learning, Powered by Graph-Aware Thompson Sampling},
+  author = {Vares, Parsa},
+  year = 2026,
+  month = feb,
+  number = {arXiv:2602.05087},
+  eprint = {2602.05087},
+  publisher = {arXiv},
+  doi = {10.48550/arXiv.2602.05087},
+  abstract = {Systematic literature reviews (SLRs) are fundamental to evidence-based research, but manual screening is an increasing bottleneck as scientific output grows. Screening features low prevalence of relevant studies and scarce, costly expert decisions. Traditional active learning (AL) systems help, yet typically rely on fixed query strategies for selecting the next unlabeled documents. These static strategies do not adapt over time and ignore the relational structure of scientific literature networks. This thesis introduces AutoDiscover, a framework that reframes AL as an online decision-making problem driven by an adaptive agent. Literature is modeled as a heterogeneous graph capturing relationships among documents, authors, and metadata. A Heterogeneous Graph Attention Network (HAN) learns node representations, which a Discounted Thompson Sampling (DTS) agent uses to dynamically manage a portfolio of query strategies. With real-time human-in-the-loop labels, the agent balances exploration and exploitation under non-stationary review dynamics, where strategy utility changes over time. On the 26-dataset SYNERGY benchmark, AutoDiscover achieves higher screening efficiency than static AL baselines. Crucially, the agent mitigates cold start by bootstrapping discovery from minimal initial labels where static approaches fail. We also introduce TS-Insight, an open-source visual analytics dashboard to interpret, verify, and diagnose the agent's decisions. Together, these contributions accelerate SLR screening under scarce expert labels and low prevalence of relevant studies.},
+  archiveprefix = {arXiv}
+}
+
 @article{xuBridgingGapCardinality2026,
   title = {Bridging the {{Gap}}: {{Cardinality Estimation}} for {{Semantic Queries}} on {{Unstructured Data}}},
   shorttitle = {Bridging the {{Gap}}},
@@ -777,4 +830,17 @@ They dont touch cardinality estimation but assume it has moderate errors.},
 \par
 They give queries and data and you have to try to predict the cardinality without running the query},
   file = {/home/ender/Zotero/storage/PX37E4GI/Zimmerer et al. - 2026 - SemCEB A Cardinality Estimation Benchmark for Semantic Operators.pdf;/home/ender/Zotero/storage/P3X7X4PD/2606.html}
+}
+
+@misc{zouOnlineAdaptiveLLMbased2026,
+  title = {Towards {{Online Adaptive LLM}}-Based {{Semantic Filtering}}},
+  author = {Zou, Ziqi and Nie, Zhenyan and Zhao, Kangfei and Zhang, Zhiwei and Zhang, Aoqian and Wu, Peng and Zhao, Xuefeng},
+  year = 2026,
+  month = nov,
+  number = {arXiv:2611.24518},
+  eprint = {2611.24518},
+  publisher = {arXiv},
+  doi = {10.48550/arXiv.2611.24518},
+  abstract = {Large language models (LLMs) enable semantic filtering over unstructured documents using natural language predicates, but invoking an oracle LLM on every document incurs prohibitive monetary cost and online latency. Existing model-cascade approaches reduce this cost by using a lightweight proxy model to score each document and forwarding only uncertain documents to the oracle. However, their proxy models have limited generalization capability, and they typically adopt fixed sampling budgets for proxy training and threshold calibration, which insufficiently adapts to diverse online queries. To address this, we present OASIS, an online adaptive framework for LLM-based semantic filtering. OASIS combines a query-agnostic document similarity prior with query-adaptive online learning and sampling. In the offline phase, OASIS utilizes query-agnostic document similarity as a prior and constructs a document navigating spread-out graph (NSG) over document embeddings. For each online query, OASIS trains a query-conditioned graph attention network over the document NSG to obtain proxy scores through semi-supervised node classification. To allocate labels effectively, OASIS adopts density-aware active learning to explore uncertain score regions, selectively annotate informative documents, retrain the proxy, and stop early when additional labels are unlikely to improve the cascade. During threshold calibration, OASIS progressively samples an adaptively sized calibration set, adapting calibration cost to the query's score distribution. Extensive experiments demonstrate that OASIS achieves a 1.75x-5.42x reduction in online latency and reduces the number of LLM-processed documents by 35\%-75\% relative to the state-of-the-art methods at an achieved accuracy of 0.9.},
+  archiveprefix = {arXiv}
 }
